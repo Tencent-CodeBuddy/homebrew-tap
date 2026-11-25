@@ -2,34 +2,34 @@ class CodebuddyCode < Formula
   desc "AI-powered coding assistant for terminal, IDE, and GitHub"
   homepage "https://cnb.cool/codebuddy/codebuddy-code"
   license "MIT"
-  version "2.186.0"
+  version "2.187.0"
 
   base_url = "https://acc-1258344699.cos.ap-guangzhou.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/#{version}"
 
   if OS.mac?
     if Hardware::CPU.arm?
       url "#{base_url}/codebuddy-code_Darwin_arm64.tar.gz"
-      sha256 "2baedcd4244b7412fbc1c6c3b3e0bb78cabe2eba32d3efb61c3fb4e1276173fd"
+      sha256 "999f66332c4aff9952cec8a889c49ab09aac658e89ac83d836f79dbeee96b43e"
     else
       url "#{base_url}/codebuddy-code_Darwin_x86_64.tar.gz"
-      sha256 "51b15b1383d77e68e231b6799802a0e479df154d1a2c5856af51b25a9787bb66"
+      sha256 "2def9a32cad62cc9b34013e52fbe6f768590704d45b5733dda85a86c2e884bff"
     end
   elsif OS.linux?
     if Hardware::CPU.arm?
       if File.exist?("/lib/libc.musl-aarch64.so.1") || `ldd /bin/ls 2>&1`.include?("musl")
         url "#{base_url}/codebuddy-code_Linux_arm64_musl.tar.gz"
-        sha256 "8493cf25c66674f0b764baf6116d34c169a36f9c3660fca2a0880705e68046dd"
+        sha256 "698744ee9758b53a95ae3853441a23ce3b62cda9009dd75210149a62410520ab"
       else
         url "#{base_url}/codebuddy-code_Linux_arm64.tar.gz"
-        sha256 "6de316afc6270c50b2d4840fd61d762dab9919ddad5b9e473d169454403916b4"
+        sha256 "5817ada4092b496626076ac70b2d824fa2c1bdb1d48f32baa1d81aad29a85b4f"
       end
     else
       if File.exist?("/lib/libc.musl-x86_64.so.1") || `ldd /bin/ls 2>&1`.include?("musl")
         url "#{base_url}/codebuddy-code_Linux_x86_64_musl.tar.gz"
-        sha256 "45244e03f063093b0f47eb1e68cc02c7290e0f90863a6ad6d5a22cd9052b4e05"
+        sha256 "f1fd3458565b36068189ca36517a99cdfc49291d2f97384ca7397718cb38521a"
       else
         url "#{base_url}/codebuddy-code_Linux_x86_64.tar.gz"
-        sha256 "74df25abc1e37b50ecbc89357f59f4598d5ddb6f4556c2fc94a9f7b6b9162e9e"
+        sha256 "7d45790e1e7a4031891364656a35bb0399febf8fd451526cf733fb2c99e94e9e"
       end
     end
   end
